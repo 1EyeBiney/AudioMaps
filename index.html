@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioMaps</title>
+<style>
+body { font: 1.2rem/1.5 sans-serif; background: #121212; color: #fff; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+button, select { font: inherit; padding: .5rem 1rem; }
+#map { min-height: 6rem; padding: 1rem; border: 2px solid #888; margin: 1rem 0; }
+:focus { outline: 4px solid #ff9800; }
+#live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<h1>AudioMaps</h1>
+<p><a href="indianapolis.html">Go to the Indianapolis map</a></p>
+<p><a href="london.html">Go to the London map</a></p>
+<p><a href="louisville.html">Go to the Louisville map</a></p>
+<p><label for="country">Map</label> <select id="country"></select></p>
+<p><label for="state" id="unit">State</label> <select id="state"></select></p>
+<button id="open" type="button">Open the map</button>
+<div id="map" role="application" tabindex="0" aria-label="Map"><div id="readout" aria-hidden="true">Choose a place, then press Open the map.</div></div>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<h2>How it sounds</h2>
+<p>Left and right in your ears is west and east. Higher pitch is farther north. As you move through the list of places, you hear a soft tick for the center of the country, then a longer note where that place sits. Use headphones.</p>
+<p>On the country map, the sounds are scaled to the whole country. When you zoom in, they are scaled to that one place. A double tick marks a corner. A small rising chime marks a junction, where the neighbor across the border changes, and each neighbor's name is spoken from its own side. A high note before a name means north, and a low note means south. A low two-note sound marks crossing a border while roaming.</p>
+
+<h2>Keys on the country map</h2>
+<ul>
+<li>Arrow keys: move to the next place north, south, east or west. The soft tick is where you were, and the longer note is where you are now.</li>
+<li>S and Shift+S: next or previous place by name.</li>
+<li>P: zoom in and walk the border.</li>
+<li>N: what surrounds this place, clockwise from the north.</li>
+<li>O: play the outline of the whole country.</li>
+<li>Escape: leave the map and go to the list.</li>
+</ul>
+
+<h2>Keys when zoomed in</h2>
+<ul>
+<li>Escape: zoom back out to the country.</li>
+<li>N: what surrounds this place.</li>
+<li>Trace mode, Right and Left arrows: follow the border clockwise and back.</li>
+<li>Trace mode, Down and Up arrows: jump to the next or previous corner or junction.</li>
+<li>Roam mode, arrow keys: move north, south, east and west.</li>
+<li>M: switch between trace and roam.</li>
+<li>P: play the whole outline, clockwise from the northwest. Bigger places take longer. It stops at each junction to name the neighbors, each heard just outside the border at that spot.</li>
+<li>J: turn the junction stops on or off.</li>
+<li>L: look around, with the distance to the border in four directions.</li>
+<li>K and Shift+K: next or previous island or separate piece of land, in states such as Michigan and Hawaii.</li>
+<li>Minus and Equals: smaller or larger steps.</li>
+<li>S and Shift+S: next or previous place by name.</li>
+<li>Home: go back to the start of the border, or to the middle when roaming.</li>
+</ul>
+
+<h2>Keys everywhere</h2>
+<ul>
+<li>W: where am I.</li>
+<li>H: switch between HRTF, which is on at the start and needs headphones, and plain stereo.</li>
+<li>R: repeat the last message.</li>
+<li>Question mark: hear the keys.</li>
+</ul>
+<h2>Sources</h2>
+<p>US borders: US Census Bureau. UK borders: Office for National Statistics, licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024.</p>
+<script src="map_data.js"></script>
+<script src="map_data_uk.js"></script>
+<script src="voice_us.js"></script>
+<script src="voice_uk.js"></script>
+<script src="map_geo.js"></script>
+<script src="map_audio.js"></script>
+<script src="map_app.js"></script>
+</body>
+</html>

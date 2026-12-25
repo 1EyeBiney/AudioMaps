@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louisville - AudioMaps</title>
+<style>
+body { font: 1.2rem/1.5 sans-serif; background: #121212; color: #fff; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+a { color: #ffb74d; }
+button, select { font: inherit; padding: .5rem 1rem; max-width: 100%; }
+label { display: block; }
+#map { min-height: 6rem; padding: 1rem; border: 2px solid #888; margin: 1rem 0; }
+:focus { outline: 4px solid #ff9800; }
+#live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<h1>Louisville</h1>
+<p><a href="index.html">Go to the US and UK maps</a></p>
+<p><a href="indianapolis.html">Go to the Indianapolis map</a></p>
+<p><a href="london.html">Go to the London map</a></p>
+
+<h2>Explore</h2>
+<button id="walk" type="button">Walk Louisville</button>
+<button id="big" type="button">Explore the big picture</button>
+
+<h2>Find a place</h2>
+<form id="search">
+<label for="find">Address, ZIP code, street, corner or landmark</label><input id="find" type="text" autocomplete="off">
+<button type="submit">Search</button>
+</form>
+<div id="matches" hidden>
+<label for="found">Matches</label><select id="found"></select>
+<button id="usewalk" type="button">Walk from here</button>
+<button id="usefrom" type="button">Use as From</button>
+<button id="useto" type="button">Use as To</button>
+</div>
+
+<h2>Follow a route</h2>
+<label for="from">From</label><select id="from"></select>
+<label for="to">To</label><select id="to"></select>
+<p><button id="go" type="button">Follow this route</button></p>
+
+<div id="map" role="application" tabindex="0" aria-label="Louisville map"><div id="readout" aria-hidden="true">Choose Walk Louisville, Explore the big picture, or Follow this route.</div></div>
+<div id="live" aria-live="assertive" aria-atomic="true"></div>
+
+<h2>Before you rely on it</h2>
+<p>This is for learning the layout. The map doesn't know about sidewalks, crossing signals, construction or closed streets. Routes are the shortest way along named streets and footpaths. Unnamed paths are used only where they lead somewhere the named streets don't. Where even those left a gap, a short link called Connecting path joins it to the nearest corner, so treat those as a guess.</p>
+<p>The walking map runs from the Ohio River south to Churchill Downs, and includes the riverfront in Indiana. Streets there that share a name with a Louisville street end with the word Indiana. Some addresses are missing.</p>
+
+<h2>How it sounds</h2>
+<p>Left and right in your ears is west and east. Higher pitch is north. As you walk a block, the sound moves the way you are moving, and the next block carries on from there. Then you hear one short tick for each street leaving the corner, set off from where you are: higher for north, lower for south. When you get far from the middle, a note slides back to the center, you hear "Back to the middle", and the map is now centered on you.</p>
+<p>Main roads have a deep layer under them, ordinary streets are a plain blip, and lanes and footpaths are a light tap. When you cross a river, you hear a watery ripple under you.</p>
+<p>When you follow a route, the whole route keeps one scale. At a turn, three quick pips lead away from the corner along the new street. In the big picture, roads are plain blips, the river is a soft ripple, and the city limits are buzzy.</p>
+
+<h2>Keys when walking</h2>
+<ul>
+<li>Arrow keys: go to the next corner north, south, east or west.</li>
+<li>Space: keep going straight.</li>
+<li>Comma and Period: choose a street leaving this corner. Enter: walk it. Use these for diagonal streets.</li>
+<li>L: list the streets here and where they lead.</li>
+<li>N: nearby landmarks. Each one plays a note from its direction, then its recorded name if it has one, and then your screen reader gives the distances.</li>
+<li>P: play the street you are on.</li>
+<li>Home: go back to 4th and Muhammad Ali.</li>
+</ul>
+<h2>Keys when following a route</h2>
+<ul>
+<li>Right and Left arrows: one corner forward or back.</li>
+<li>Down and Up arrows: next or previous turn.</li>
+<li>P: play the whole route.</li>
+<li>M: leave the route and walk freely from there.</li>
+<li>L and N work as they do when walking. Home goes back to the start.</li>
+</ul>
+<h2>Keys in the big picture</h2>
+<ul>
+<li>S and Shift+S: next or previous line: the city limits, I-64, I-65, I-71, I-264, I-265 and the Ohio River.</li>
+<li>Right and Left arrows: follow the line.</li>
+<li>Down and Up arrows: jump to the next or previous place it meets another line.</li>
+<li>P: play the whole line.</li>
+<li>Minus and Equals: smaller or larger steps.</li>
+</ul>
+<h2>Keys everywhere</h2>
+<ul>
+<li>W: where am I, with your street, corner, direction, and how far and which way your start and destination are.</li>
+<li>R: repeat. H: HRTF on or off. Question mark: hear the keys. Escape: leave the map.</li>
+</ul>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database License.</p>
+<script src="city_data_louisville.js"></script>
+<script src="city_addresses_louisville.js"></script>
+<script src="voice_louisville.js"></script>
+<script src="city_geo.js"></script>
+<script src="map_audio.js"></script>
+<script src="city_app.js"></script>
+</body>
+</html>
